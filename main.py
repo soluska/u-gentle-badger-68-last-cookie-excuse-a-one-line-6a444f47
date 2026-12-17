@@ -19,6 +19,8 @@ LIMIT = 120
 
 def validate(text):
     text.encode("utf-8")  # the gate reads UTF-8, so prove it encodes
+    if text != text.strip():
+        raise ValueError("excuse carries spare white space at an edge")
     if not text.strip():
         raise ValueError("blank excuse")
     if len(text) > LIMIT:
